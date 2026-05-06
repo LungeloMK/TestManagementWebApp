@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>View Students Range Marks Page</title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1>View Students Within Marks Range</h1>
+
+        <p>Please provide the following information:</p>
+
+        <form action="ControllerServlet.do" method="POST">
+            <table>
+                <tr>
+                    <td>Minimum mark obtained (%)</td>
+                    <td><input type="number" name="minMark" min="0" max="100" required=""></td>
+                </tr>
+                <tr>
+                    <td>Maximum mark obtained (%)</td>
+                    <td><input type="number" name="maxMark" min="0" max="100" required=""></td>
+                </tr>
+                <tr>
+                    <td><input type="hidden" name="op" value="range"></td>
+                    <td><input type="submit" value="GET"></td>
+                </tr>
+            </table>
+        </form>
+    </body>
+</html>

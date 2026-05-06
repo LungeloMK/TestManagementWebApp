@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1"
+         xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+
+    <servlet>
+        <servlet-name>ControllerServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.ControllerServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ControllerServlet</servlet-name>
+        <url-pattern>/ControllerServlet.do</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>za.ac.tut.web.LogoutServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/LogoutServlet.do</url-pattern>
+    </servlet-mapping>
+
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+
+    <security-constraint>
+        <display-name>TutorConstraint</display-name>
+        <web-resource-collection>
+            <web-resource-name>TutorResources</web-resource-name>
+            <description>Resources available to a tutor.</description>
+            <url-pattern>/add_student.html</url-pattern>
+            <url-pattern>/view_students.html</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <description>Authenticate the tutor role.</description>
+            <role-name>tutor</role-name>
+            <role-name>lecturer</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+ 
+    <security-constraint>
+        <display-name>LecturerConstraint</display-name>
+        <web-resource-collection>
+            <web-resource-name>LecturerResources</web-resource-name>
+            <description>Resources available to a lecturer.</description>
+            <url-pattern>/view_passed_students.html</url-pattern>
+            <url-pattern>/view_failed_students.html</url-pattern>
+            <url-pattern>/view_pass_rate.html</url-pattern>
+            <url-pattern>/view_avg_mark.html</url-pattern>
+            <url-pattern>/view_best_student.html</url-pattern>
+            <url-pattern>/view_students_range_marks.html</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <description>Authenticate the lecturer role.</description>
+            <role-name>lecturer</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <login-config>
+        <auth-method>FORM</auth-method>
+        <realm-name>file</realm-name>
+        <form-login-config>
+            <form-login-page>/login.jsp</form-login-page>
+            <form-error-page>/login_error.jsp</form-error-page>
+        </form-login-config>
+    </login-config>
+
+    <security-role>
+        <description>This is the tutor role.</description>
+        <role-name>tutor</role-name>
+    </security-role>
+
+    <security-role>
+        <description>This is the lecturer role.</description>
+        <role-name>lecturer</role-name>
+    </security-role>
+
+</web-app>

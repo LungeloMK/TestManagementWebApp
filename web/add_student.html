@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add Student Page</title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1>Add Student</h1>
+
+        <p>Please provide the following information:</p>
+
+        <form action="ControllerServlet.do" method="POST">
+            <table>
+                <tr>
+                    <td>ID</td>
+                    <td><input type="number" name="id" required=""></td>
+                </tr>
+                <tr>
+                    <td>Name</td>
+                    <td><input type="text" name="name" required=""></td>
+                </tr>
+                <tr>
+                    <td>Mark obtained (%)</td>
+                    <td><input type="number" name="mark" min="0" max="100" required=""></td>
+                </tr>
+                <tr>
+                    <td><input type="hidden" name="op" value="add_student"></td>
+                    <td><input type="submit" value="ADD"></td>
+                </tr>
+            </table>
+        </form>
+    </body>
+</html>
